@@ -6,9 +6,16 @@
 <title>NiicksFX — Free Trading Course (Coming Soon)</title>
 <meta name="description" content="A free trading course from NiicksFX. Beginner to advanced. Join the waitlist to get access the moment it drops.">
 <meta property="og:title" content="NiicksFX — Free Trading Course">
-<meta property="og:description" content="Beginner to advanced. Free. Join the waitlist for early access.">
+<meta property="og:description" content="Beginner to advanced. Free. Join the waitlist and get access the moment it drops.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://niicksfx.net">
+<meta property="og:image" content="https://niicksfx.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NiicksFX — Free Trading Course">
+<meta name="twitter:description" content="Beginner to advanced. Free. Join the waitlist and get access the moment it drops.">
+<meta name="twitter:image" content="https://niicksfx.net/og-image.png">
 <style>
 :root{
   --bg:#0C0B08; --panel:#141209; --line:#2A2417;
@@ -215,14 +222,12 @@ function showThanks(){
 }
 
 form.addEventListener('submit', function(){
-  // native POST fires to the hidden iframe (no preventDefault) -> Brevo stores the contact
   const fname = document.getElementById('fname').value.trim();
   const email = document.getElementById('email').value.trim();
   try{ localStorage.setItem('nf_waitlist', JSON.stringify({fname,email,t:Date.now()})); }catch(e){}
   showThanks();
 });
 
-// returning visitor who already joined -> show the thank-you page
 try{
   if(localStorage.getItem('nf_waitlist')){ showThanks(); }
 }catch(e){}
