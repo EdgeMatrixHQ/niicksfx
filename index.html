@@ -1,495 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>NiicksFX — Free Trading Course</title>
-<meta name="description" content="A free trading course from NiicksFX. Beginner to advanced, built around discipline and execution."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NiicksFX — Free Trading Course (Coming Soon)</title>
+<meta name="description" content="A free trading course from NiicksFX. Beginner to advanced. Join the waitlist to get access the moment it drops.">
+<meta property="og:title" content="NiicksFX — Free Trading Course">
+<meta property="og:description" content="Beginner to advanced. Free. Join the waitlist for early access.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://niicksfx.net">
 <style>
 :root{
-  --bg:#0B0B0F; --panel:#131319; --card:#17171E; --card2:#1E1E27;
-  --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14);
-  --text:#ECECF1; --muted:#9A9AA6; --faint:#5E5E6B;
-  --accent:#E0B24C; --accent-b:#F0C96A; --accent-glow:rgba(224,178,76,0.16);
-  --em:#D42B40;
+  --bg:#0C0B08; --panel:#141209; --line:#2A2417;
+  --text:#F3EEE2; --dim:#A79E86;
+  --accent:#E0B24C; --accent-b:#F0C96A; --accent-ink:#191203;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#2a2a34;border-radius:6px}
 
-/* Animated video background */
-.bg-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-2}
-.bg-overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,11,15,0.72),rgba(11,11,15,0.86));z-index:-1}
+/* video bg */
+.bgwrap{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg)}
+.bgwrap video{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;
+  width:auto;height:auto;transform:translate(-50%,-50%);object-fit:cover;opacity:.30}
+.bgwrap::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(12,11,8,.55) 0%,rgba(12,11,8,.88) 70%,var(--bg) 100%)}
 
-/* Nav + tools */
-nav{position:sticky;top:0;z-index:40;background:rgba(11,11,15,0.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:11px 24px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-0.5px;font-size:18px}
-.logo .fx{color:var(--accent)}
-.logo .bar{width:3px;height:22px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tool{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:8px;border:1px solid var(--line2);color:var(--muted);transition:.15s;white-space:nowrap}
-.tool:hover{color:#fff;border-color:var(--accent);background:var(--accent-glow)}
-.tool .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.tool.em{border-color:rgba(212,43,64,0.4);color:#f2a5ad}
-.tool.em .dot{background:var(--em)}
-.tool.em:hover{border-color:var(--em);background:rgba(212,43,64,0.12);color:#fff}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;
+  justify-content:space-between;padding:16px 32px;
+  background:rgba(12,11,8,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.02em}
+.brand b{color:var(--accent)}
+.navlinks{display:flex;gap:22px;font-size:.82rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.navlinks a:hover{color:var(--accent)}
+@media(max-width:640px){.navlinks{display:none}}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:15px;font-weight:600;padding:14px 26px;border-radius:10px;border:none;cursor:pointer;transition:.18s;white-space:nowrap}
-.btn-primary{background:var(--accent);color:#191203}
-.btn-primary:hover{background:var(--accent-b);box-shadow:0 8px 30px var(--accent-glow);transform:translateY(-1px)}
-.btn-em{background:var(--em);color:#fff}
-.btn-em:hover{filter:brightness(1.12);transform:translateY(-1px)}
+/* hero */
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 60px;position:relative}
+.badge{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;
+  color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:7px 16px;margin-bottom:26px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);max-width:14ch;margin-bottom:18px}
+.hero h1 span{color:var(--accent)}
+.hero p.sub{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--dim);max-width:52ch;margin-bottom:36px}
 
-/* Gate / hero */
-#gate{padding:96px 0 110px;text-align:center;position:relative}
-.eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent-b);border:1px solid var(--line2);border-radius:30px;padding:7px 16px;margin-bottom:26px;background:rgba(11,11,15,0.4)}
-#gate h1{font-size:clamp(34px,6vw,60px);font-weight:800;letter-spacing:-2px;line-height:1.08;margin-bottom:20px}
-#gate h1 em{font-style:normal;color:var(--accent)}
-#gate .lead{font-size:18px;color:#C7C7D2;max-width:560px;margin:0 auto 40px;line-height:1.7}
-.gate-card{background:rgba(23,23,30,0.86);border:1px solid var(--line2);border-radius:16px;max-width:440px;margin:0 auto;padding:32px 30px;text-align:left;backdrop-filter:blur(8px)}
-.gate-card h3{font-size:17px;font-weight:700;margin-bottom:6px;text-align:center}
-.gate-card p.hint{font-size:13px;color:var(--muted);text-align:center;margin-bottom:22px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;font-weight:600}
-.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--text);padding:13px 14px;border-radius:9px;font-size:15px;font-family:inherit;outline:none;transition:.15s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
-.field textarea{resize:vertical;min-height:90px}
-.gate-card .btn{width:100%;margin-top:6px}
-.microtrust{font-size:12px;color:var(--faint);text-align:center;margin-top:14px}
+/* form */
+.formcard{width:100%;max-width:440px;background:rgba(20,18,9,.85);border:1px solid var(--line);
+  border-radius:16px;padding:26px 24px;backdrop-filter:blur(6px)}
+.formcard h3{font-size:1.1rem;margin-bottom:6px}
+.formcard p.hint{font-size:.85rem;color:var(--dim);margin-bottom:16px}
+.formcard input.field{width:100%;padding:14px 16px;margin-bottom:12px;background:#0C0B08;
+  border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:1rem;font-family:inherit}
+.formcard input.field:focus{outline:none;border-color:var(--accent)}
+.formcard input.field::placeholder{color:#6E664F}
+.btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent-b));
+  color:var(--accent-ink);font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.06em;border:none;border-radius:10px;cursor:pointer;
+  transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(224,178,76,.25)}
+.formcard small{display:block;margin-top:12px;font-size:.72rem;color:#6E664F}
+.hp{position:absolute;left:-9999px}
 
-/* Course */
-#course{display:none;padding:26px 0 40px}
-#course.unlocked{display:block}
-.welcome{background:rgba(23,23,30,0.7);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 22px;margin:6px 0 34px;font-size:14px;color:var(--muted)}
-.welcome b{color:var(--text)}
+/* course preview */
+.section{max-width:1000px;margin:0 auto;padding:60px 24px}
+.section h2{font-size:clamp(1.7rem,4vw,2.4rem);text-align:center;margin-bottom:10px}
+.section .lead{text-align:center;color:var(--dim);max-width:56ch;margin:0 auto 40px;font-size:1.02rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px;
+  transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.card .lvl{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:10px}
+.card h3{font-size:1.25rem;margin-bottom:10px}
+.card p{color:var(--dim);font-size:.92rem}
 
-/* Tools panel */
-.toolsec{margin-bottom:56px}
-.toolsec h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-b);margin-bottom:16px}
-.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.tool-card{background:rgba(23,23,30,0.8);border:1px solid var(--line);border-radius:13px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.tool-card .tname{font-size:15px;font-weight:700}
-.tool-card .tdesc{font-size:13px;color:var(--muted);flex:1;margin-bottom:10px}
-.tool-card a{font-size:13px;font-weight:600;color:var(--accent-b)}
-.tool-card a:hover{text-decoration:underline}
-.tool-card.em{border-color:rgba(212,43,64,0.3)}
-.tool-card.em a{color:#f2a5ad}
+/* ===== THANK-YOU PAGE (after submit) ===== */
+#thanks{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:130px 24px 70px}
+#thanks.show{display:flex}
+.ty-check{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 22px;background:rgba(224,178,76,.12);border:1px solid var(--accent);
+  color:var(--accent);font-size:2.2rem}
+#thanks h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:16px}
+#thanks h1 span{color:var(--accent)}
+.ty-msg{color:var(--dim);max-width:56ch;margin:0 auto 8px;font-size:clamp(1rem,2vw,1.15rem)}
+.ty-msg strong{color:var(--text)}
+.ty-tools-title{margin-top:54px;font-family:'Poppins',sans-serif;font-weight:700;
+  font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin-bottom:22px}
+.toolrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;
+  max-width:900px;margin:0 auto;width:100%}
+.tool{display:block;padding:26px 24px;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;text-align:left;transition:border-color .2s,transform .2s}
+.tool:hover{border-color:var(--accent);transform:translateY(-5px)}
+.tool .tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:8px}
+.tool .t{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.25rem;display:block;margin-bottom:6px}
+.tool .d{font-size:.88rem;color:var(--dim);display:block}
+.tool .go{font-size:.82rem;color:var(--accent);margin-top:14px;display:inline-block;font-weight:700}
 
-.level{margin-bottom:64px;scroll-margin-top:80px}
-.level-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
-.level-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-b);background:var(--accent-glow);padding:5px 12px;border-radius:6px}
-.level h2{font-size:26px;font-weight:800;letter-spacing:-1px}
-.level .ldesc{font-size:15px;color:var(--muted);margin-bottom:14px;max-width:640px}
-.lmeta{font-size:12px;color:var(--muted);font-weight:600;margin-left:auto}
-.secbar{height:4px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;margin:0 0 22px}
-.secbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
-.resume{background:linear-gradient(90deg,var(--accent-glow),transparent);border:1px solid var(--line2);border-radius:14px;padding:20px 24px;margin:0 0 34px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.resume .rlabel{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-b);font-weight:700;margin-bottom:4px}
-.resume .rtitle{font-size:18px;font-weight:700}
-.resume .rmeta{font-size:13px;color:var(--muted);margin-top:2px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.vcard{background:rgba(23,23,30,0.82);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
-.vcard:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,0.4)}
-.thumb{position:relative;aspect-ratio:16/9;background:#0e0e13;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#20202b,#0e0e13);color:var(--faint);font-size:12px;letter-spacing:1px;text-transform:uppercase}
-.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s;background:rgba(11,11,15,0.35)}
-.vcard:hover .play{opacity:1}
-.play span{width:52px;height:52px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px var(--accent-glow)}
-.play svg{width:18px;height:18px;fill:#fff;margin-left:3px}
-.em-flag{position:absolute;top:10px;left:10px;background:var(--em);color:#fff;font-size:10px;font-weight:700;letter-spacing:0.5px;padding:4px 9px;border-radius:5px}
-.cardcheck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:none;align-items:center;justify-content:center;font-size:14px;font-weight:700}
-.cardprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,0.08)}
-.cardprog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-.vbody{padding:16px 17px 18px;flex:1;display:flex;flex-direction:column}
-.vbody h4{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:6px}
-.vbody p{font-size:13px;color:var(--muted);line-height:1.55}
-.vnum{font-size:11px;color:var(--faint);font-weight:600;margin-bottom:8px;letter-spacing:1px}
-
-/* 1-on-1 */
-#oneone{background:rgba(19,19,25,0.86);border:1px solid var(--line);border-radius:20px;padding:48px 40px;margin:20px 0 60px;text-align:center}
-#oneone h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-1px;margin-bottom:14px}
-#oneone .osub{font-size:16px;color:var(--muted);max-width:540px;margin:0 auto 32px}
-.apply-card{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:480px;margin:0 auto;padding:28px;text-align:left}
-.apply-card .btn{width:100%;margin-top:6px}
-.done{text-align:center;padding:20px;color:var(--accent-b);font-weight:600}
-
-/* Player modal */
-.overlay{position:fixed;inset:0;background:rgba(5,5,8,0.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px;z-index:60}
-.overlay.show{display:flex}
-.player{background:var(--panel);border:1px solid var(--line2);border-radius:16px;width:100%;max-width:900px;overflow:hidden}
-.player-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
-.player-top h3{font-size:16px;font-weight:600}
-.xbtn{background:transparent;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
-.xbtn:hover{color:var(--text)}
-.player-video{aspect-ratio:16/9;background:#000}
-.player-video iframe,.player-video>div{width:100%;height:100%;border:0}
-.player-video .soon{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:14px;letter-spacing:1px;text-transform:uppercase}
-.pwatch{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
-.pwatch-bar{flex:1;height:6px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden}
-.pwatch-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-.pwatch span{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
-.player-foot{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.player-foot p{font-size:13px;color:var(--muted)}
-
-/* Course progress ring (fixed) */
-.ring-wrap{position:fixed;right:22px;bottom:22px;z-index:35;width:78px;height:78px;display:none;background:rgba(19,19,25,0.9);border:1px solid var(--line2);border-radius:50%;backdrop-filter:blur(8px);align-items:center;justify-content:center}
-.ring-wrap.show{display:flex}
-.ring-wrap svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:5}
-.ring-fg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .4s}
-.ring-txt{font-size:18px;font-weight:800;letter-spacing:-1px;line-height:1}
-.ring-sub{position:absolute;bottom:13px;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-
-footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--faint);font-size:13px}
-footer a{color:var(--muted)}footer a:hover{color:var(--text)}
-
-@media(max-width:600px){ #gate{padding:56px 0 64px} .grid{grid-template-columns:1fr} #oneone{padding:36px 22px} .ring-wrap{width:64px;height:64px;right:14px;bottom:14px} .ring-txt{font-size:15px} }
+/* footer */
+footer{text-align:center;padding:46px 24px;color:#6E664F;font-size:.8rem;border-top:1px solid var(--line)}
+footer b{color:var(--accent)}
 </style>
 </head>
 <body>
 
-<video class="bg-video" autoplay muted loop playsinline poster="">
-  <source src="bg.mp4" type="video/mp4"/>
-</video>
-<div class="bg-overlay"></div>
+<div class="bgwrap"><video autoplay muted loop playsinline poster=""><source src="bg.mp4" type="video/mp4"></video></div>
 
 <nav>
-  <div class="nav-in">
-    <a href="#" class="logo"><span class="bar"></span>NIICKS<span class="fx">FX</span></a>
-    <div class="tools">
-      <a href="https://edgematrixhq.com/pro" target="_blank" class="tool em"><span class="dot"></span>EdgeMatrix</a>
-      <a href="https://secure.gatesfx.com/links/go/38" target="_blank" class="tool"><span class="dot"></span>My Broker</a>
-      <a href="https://legacyfundedfutures.com?ref=14" target="_blank" class="tool"><span class="dot"></span>Prop Firm</a>
-    </div>
+  <div class="brand">NIICKS<b>FX</b></div>
+  <div class="navlinks">
+    <a href="#inside">The Course</a>
+    <a href="#join">Join</a>
   </div>
 </nav>
 
-<!-- ============ EMAIL GATE / HERO ============ -->
-<section id="gate">
-  <div class="wrap">
-    <div class="eyebrow">Free Trading Course</div>
-    <h1>Learn to trade with<br/><em>real discipline.</em></h1>
-    <p class="lead">Beginner to advanced. The exact framework I use every session — structure, execution, and the mindset that keeps you consistent. Free, no fluff.</p>
-    <div class="gate-card">
-      <h3>Get instant access</h3>
-      <p class="hint">Enter your name and email to unlock the full course.</p>
-      <form id="gateForm" onsubmit="return unlock(event)">
-        <div class="field"><label>First name</label><input type="text" id="g_name" placeholder="Your first name" required/></div>
-        <div class="field"><label>Email</label><input type="email" id="g_email" placeholder="you@email.com" required/></div>
-        <button type="submit" class="btn btn-primary">Unlock the free course →</button>
+<!-- ===== FRONT (form) ===== -->
+<div id="front">
+  <header class="hero" id="join">
+    <span class="badge">Free Course · Dropping End of July</span>
+    <h1>The full trading course. <span>Free.</span></h1>
+    <p class="sub">Beginner to advanced. The exact framework I use to trade with structure, discipline, and a real plan. Join the waitlist and you get access the moment it goes live.</p>
+
+    <div class="formcard">
+      <form id="wl" method="POST" target="brevo_iframe"
+            action="https://7729d309.sibforms.com/serve/MUIFADIi22HKeZEA9eU3uUdGXzCMrJeJKKLQAzsknd204DF40714JZoTAjFMgCyWfC6qu6fvloh5cMr3nqS84MXQnB7VKo2qvwgX_nvIUlmJ_Dmf_BSLxtlCdnbLw5vUh6qeDXiZTVbc3ZLKUzhZLbijyKwPkrU5mooFgieDIGyO4FpLnx75EkPqrqw4AuPPyPIaVA8dVkzoqWoxJw==">
+        <h3>Get early access</h3>
+        <p class="hint">Drop your name and email. No spam. Just the course when it drops.</p>
+        <input class="field" type="text" id="fname" name="FIRSTNAME" placeholder="First name" autocomplete="given-name">
+        <input class="field" type="email" id="email" name="EMAIL" placeholder="Email address" autocomplete="email" required>
+        <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="btn">Join the Waitlist</button>
+        <small>You'll also get free trading breakdowns along the way.</small>
       </form>
-      <p class="microtrust">No spam. Instant access. Unsubscribe anytime.</p>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- ============ COURSE (hidden until unlocked) ============ -->
-<section id="course">
-  <div class="wrap">
-    <div class="welcome">Welcome in, <b id="welcomeName">trader</b>. Jump into any level below — you don't have to go in order. Your progress saves automatically as you watch.</div>
-
-    <div class="resume" id="resume"></div>
-
-    <!-- Tools I use -->
-    <div class="toolsec">
-      <h3>Tools I Use Every Day</h3>
-      <div class="tool-grid">
-        <div class="tool-card em">
-          <div class="tname">EdgeMatrix Pro</div>
-          <div class="tdesc">My trade checklist, live score, and position sizer built into TradingView. This is how I stay disciplined on every trade.</div>
-          <a href="https://edgematrixhq.com/pro" target="_blank">Try it free for 7 days →</a>
-        </div>
-        <div class="tool-card">
-          <div class="tname">My Broker — GatesFX</div>
-          <div class="tdesc">The broker I trade with. Fast execution and the conditions I need for how I trade.</div>
-          <a href="https://secure.gatesfx.com/links/go/38" target="_blank">Open an account →</a>
-        </div>
-        <div class="tool-card">
-          <div class="tname">Prop Firm — Legacy Funded Futures</div>
-          <div class="tdesc">Where I get funded to trade larger size. Great for growing an account without risking your own capital.</div>
-          <a href="https://legacyfundedfutures.com?ref=14" target="_blank">Get funded →</a>
-        </div>
+  <section class="section" id="inside">
+    <h2>What's inside</h2>
+    <p class="lead">Three levels. Watch in order or jump to where you are. Built to make you a more disciplined, consistent trader.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="lvl">Level 1</div>
+        <h3>Beginner</h3>
+        <p>The foundation — how markets actually move, reading candles and structure, the language of price. Start here if you're new.</p>
+      </div>
+      <div class="card">
+        <div class="lvl">Level 2</div>
+        <h3>Intermediate</h3>
+        <p>Building a repeatable system — confluences, entries and exits, risk management, and the tools that keep you consistent.</p>
+      </div>
+      <div class="card">
+        <div class="lvl">Level 3</div>
+        <h3>Advanced</h3>
+        <p>Execution and psychology — refining your edge, sizing, and the discipline that separates traders who last from those who blow up.</p>
       </div>
     </div>
-
-    <div id="levels"></div>
-
-    <!-- 1-on-1 application -->
-    <div id="oneone">
-      <div class="eyebrow">Next Level</div>
-      <h2>Ready to go further?</h2>
-      <p class="osub">If you've worked through the advanced section and want direct help building your edge, apply for 1-on-1. Limited spots, serious traders only.</p>
-      <div class="apply-card" id="applyCard">
-        <form id="applyForm" onsubmit="return applyOneOnOne(event)">
-          <div class="field"><label>Name</label><input type="text" id="a_name" required/></div>
-          <div class="field"><label>Email</label><input type="email" id="a_email" required/></div>
-          <div class="field"><label>Where are you at?</label>
-            <select id="a_level">
-              <option>Just starting out</option>
-              <option>Some experience, inconsistent</option>
-              <option>Profitable but want to scale</option>
-            </select>
-          </div>
-          <div class="field"><label>What do you want to work on?</label><textarea id="a_goal" placeholder="A couple sentences on what you're struggling with or want to improve."></textarea></div>
-          <button type="submit" class="btn btn-primary">Apply for 1-on-1</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Fixed course-progress ring -->
-<div class="ring-wrap" id="ringWrap" title="Course progress">
-  <svg viewBox="0 0 78 78"><circle class="ring-bg" cx="39" cy="39" r="33"/><circle class="ring-fg" id="ringFg" cx="39" cy="39" r="33"/></svg>
-  <div class="ring-txt" id="ringTxt">0%</div>
-  <div class="ring-sub">Course</div>
+  </section>
 </div>
 
-<!-- ============ VIDEO PLAYER MODAL ============ -->
-<div class="overlay" id="playerOverlay">
-  <div class="player">
-    <div class="player-top">
-      <h3 id="pTitle">Video</h3>
-      <button class="xbtn" onclick="closePlayer()">✕</button>
-    </div>
-    <div class="player-video" id="pVideo"></div>
-    <div class="pwatch" id="pWatch"><div class="pwatch-bar"><i id="pWatchFill"></i></div><span id="pWatchTxt">Not started</span></div>
-    <div class="player-foot" id="pFoot"></div>
+<!-- ===== THANK-YOU (after submit) ===== -->
+<div id="thanks">
+  <div class="ty-check">✓</div>
+  <h1>You're <span>on the list.</span></h1>
+  <p class="ty-msg">Thanks for signing up. The full NiicksFX course, beginner all the way to advanced, goes <strong>live at the end of this month</strong> and it's completely free.</p>
+  <p class="ty-msg">Keep an eye on your inbox. I'll email you the moment it drops, plus free trading breakdowns in the meantime.</p>
+
+  <div class="ty-tools-title">In the meantime, the tools I trade with</div>
+  <div class="toolrow">
+    <a class="tool" href="https://edgematrixhq.com/pro" target="_blank" rel="noopener">
+      <span class="tag">My Indicator</span>
+      <span class="t">EdgeMatrix Pro</span>
+      <span class="d">Trade checklist + live score. Enforces your rules on every trade.</span>
+      <span class="go">Check it out →</span>
+    </a>
+    <a class="tool" href="https://secure.gatesfx.com/links/go/38" target="_blank" rel="noopener">
+      <span class="tag">My Broker</span>
+      <span class="t">GatesFX</span>
+      <span class="d">The broker I trade through. Fast execution, tight spreads.</span>
+      <span class="go">Open an account →</span>
+    </a>
+    <a class="tool" href="https://legacyfundedfutures.com?ref=14" target="_blank" rel="noopener">
+      <span class="tag">Get Funded</span>
+      <span class="t">Legacy Funded</span>
+      <span class="d">Trade a funded account instead of risking your own capital.</span>
+      <span class="go">Get funded →</span>
+    </a>
   </div>
 </div>
+
+<!-- hidden target so the form posts to Brevo without leaving the page -->
+<iframe name="brevo_iframe" style="display:none" title="brevo"></iframe>
 
 <footer>
-  <div class="wrap">
-    NIICKS<span style="color:var(--accent)">FX</span> · Free Trading Course &nbsp;·&nbsp;
-    <a href="https://www.instagram.com/niicksfx" target="_blank">Instagram</a> &nbsp;·&nbsp;
-    <a href="https://edgematrixhq.com" target="_blank">EdgeMatrix</a>
-    <div style="margin-top:10px;color:var(--faint);font-size:11px;max-width:640px;margin-left:auto;margin-right:auto">Educational content only, not financial advice. Trading involves substantial risk of loss. Some links are affiliate links.</div>
-  </div>
+  <p>© 2026 <b>NiicksFX</b> — Free trading education. Trading involves risk. Nothing here is financial advice.</p>
 </footer>
 
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-/* ============================================================
-   HOW TO ADD YOUR VIDEOS
-   Replace the entries below. For each video you need:
-     id    : the YouTube video ID (the part after v= in the URL).
-             Upload videos as UNLISTED so they only show here.
-     title : the video title
-     desc  : one short line describing it
-     em    : true if you mention EdgeMatrix in the video (adds a
-             red "EdgeMatrix" button under the player).
-   Leave id as "" for a "coming soon" placeholder card.
-   Progress tracking works automatically once real IDs are added.
-   ============================================================ */
-const EDGEMATRIX_URL = "https://edgematrixhq.com/pro";
+const form   = document.getElementById('wl');
+const front  = document.getElementById('front');
+const thanks = document.getElementById('thanks');
 
-const COURSE = [
-  { level:"Beginner", desc:"Start here. The foundation every trader needs before touching a live account.",
-    videos:[
-      { id:"", title:"How the markets actually work", desc:"The big picture: what you're really trading and who's on the other side.", em:false },
-      { id:"", title:"Reading a chart from scratch", desc:"Candles, timeframes, and what price is actually telling you.", em:false },
-      { id:"", title:"Risk management 101", desc:"Position sizing and why protecting capital comes before profit.", em:false }
-    ]},
-  { level:"Intermediate", desc:"Now we build a real process — the setups, the rules, and the routine.",
-    videos:[
-      { id:"", title:"Building your trading checklist", desc:"Turn a vague idea of a 'good setup' into rules you follow every time.", em:true },
-      { id:"", title:"Sessions and key levels", desc:"When to trade, where price reacts, and how I map my day.", em:false },
-      { id:"", title:"Scoring a trade before you take it", desc:"How I grade every setup so I only pull the trigger on the best ones.", em:true }
-    ]},
-  { level:"Advanced", desc:"Execution and consistency — the part almost nobody talks about.",
-    videos:[
-      { id:"", title:"Managing a live trade", desc:"Entries, partials, moving to break-even, and letting runners run.", em:true },
-      { id:"", title:"The discipline system I use daily", desc:"Exactly how I stay consistent and stop breaking my own rules.", em:true },
-      { id:"", title:"Reviewing and journaling like a pro", desc:"The weekly review process that actually makes you better.", em:false }
-    ]}
-];
-
-/* progress: { key: pct 0..1 } */
-let PROGRESS = {};
-try{ PROGRESS = JSON.parse(localStorage.getItem('nf_progress')||'{}'); }catch(e){ PROGRESS = {}; }
-const vkey = (si,vi)=> COURSE[si].videos[vi].id ? ('y_'+COURSE[si].videos[vi].id) : ('s_'+si+'_'+vi);
-function saveProgress(){ localStorage.setItem('nf_progress', JSON.stringify(PROGRESS)); }
-
-/* ---------- Render course ---------- */
-function renderCourse(){
-  const wrap = document.getElementById('levels');
-  wrap.innerHTML = COURSE.map((sec, si) => {
-    const cards = sec.videos.map((v, vi) => {
-      const thumb = v.id ? `<img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt=""/>` : `<div class="ph">Coming soon</div>`;
-      const flag = v.em ? `<div class="em-flag">EdgeMatrix</div>` : '';
-      return `<div class="vcard" onclick="openPlayer(${si},${vi})">
-        <div class="thumb">${thumb}${flag}
-          <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="cardcheck" id="cc-${si}-${vi}">✓</div>
-          <div class="cardprog"><i id="cf-${si}-${vi}"></i></div>
-        </div>
-        <div class="vbody">
-          <div class="vnum">${sec.level.toUpperCase()} · ${String(vi+1).padStart(2,'0')}</div>
-          <h4>${esc(v.title)}</h4>
-          <p>${esc(v.desc)}</p>
-        </div>
-      </div>`;
-    }).join('');
-    return `<div class="level" id="lvl-${si}">
-      <div class="level-head"><span class="level-tag">${sec.level}</span><h2>${sec.level}</h2><span class="lmeta" id="lmeta-${si}"></span></div>
-      <p class="ldesc">${esc(sec.desc)}</p>
-      <div class="secbar"><i id="sf-${si}"></i></div>
-      <div class="grid">${cards}</div>
-    </div>`;
-  }).join('');
-  renderProgress();
+function showThanks(){
+  front.style.display='none';
+  thanks.classList.add('show');
+  window.scrollTo(0,0);
 }
 
-/* ---------- Progress rendering ---------- */
-function renderProgress(){
-  let total=0, sum=0, firstIncomplete=null, anyStarted=false;
-  COURSE.forEach((sec,si)=>{
-    let sTot=0, sSum=0;
-    sec.videos.forEach((v,vi)=>{
-      total++; sTot++;
-      const pct = PROGRESS[vkey(si,vi)]||0;
-      sum+=pct; sSum+=pct;
-      if(pct>0) anyStarted=true;
-      if(pct<0.9 && !firstIncomplete) firstIncomplete={si,vi};
-      const cf=document.getElementById(`cf-${si}-${vi}`), cc=document.getElementById(`cc-${si}-${vi}`);
-      if(cf) cf.style.width = Math.round(pct*100)+'%';
-      if(cc) cc.style.display = pct>=0.9 ? 'flex' : 'none';
-    });
-    const sPct = sTot ? Math.round((sSum/sTot)*100) : 0;
-    const lm=document.getElementById(`lmeta-${si}`), sf=document.getElementById(`sf-${si}`);
-    if(lm) lm.textContent = sec.videos.length+' lessons · '+sPct+'%';
-    if(sf) sf.style.width = sPct+'%';
-  });
-  const overall = total ? Math.round((sum/total)*100) : 0;
-  const ringTxt=document.getElementById('ringTxt'), ringFg=document.getElementById('ringFg');
-  if(ringTxt) ringTxt.textContent = overall+'%';
-  if(ringFg){ const C=2*Math.PI*33; ringFg.style.strokeDasharray=C; ringFg.style.strokeDashoffset=C*(1-overall/100); }
-  renderResume(firstIncomplete, anyStarted, overall, total);
-}
-function renderResume(fi, anyStarted, overall, total){
-  const el=document.getElementById('resume'); if(!el) return;
-  if(!fi){
-    el.innerHTML = `<div><div class="rlabel">✓ Course complete</div><div class="rtitle">You finished all ${total} lessons.</div><div class="rmeta">Serious about going further? Apply for 1-on-1 below.</div></div>
-      <a href="#oneone" class="btn btn-primary">Apply for 1-on-1 →</a>`;
-    return;
-  }
-  const v=COURSE[fi.si].videos[fi.vi];
-  const label = anyStarted ? 'Continue where you left off' : 'Start the course';
-  el.innerHTML = `<div><div class="rlabel">${label}</div><div class="rtitle">${esc(v.title)}</div><div class="rmeta">${COURSE[fi.si].level} · Lesson ${String(fi.vi+1).padStart(2,'0')} · ${overall}% of course done</div></div>
-    <button class="btn btn-primary" onclick="openPlayer(${fi.si},${fi.vi})">${anyStarted?'Resume':'Start'} →</button>`;
-}
+form.addEventListener('submit', function(){
+  // native POST fires to the hidden iframe (no preventDefault) -> Brevo stores the contact
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  try{ localStorage.setItem('nf_waitlist', JSON.stringify({fname,email,t:Date.now()})); }catch(e){}
+  showThanks();
+});
 
-/* ---------- YouTube player + watch tracking ---------- */
-let ytReady=false, ytPlayer=null, ytPoll=null, curKey=null, pendingId=null;
-window.onYouTubeIframeAPIReady = function(){ ytReady=true; if(pendingId){ const id=pendingId; pendingId=null; buildPlayer(id); } };
-
-function openPlayer(si, vi){
-  const v = COURSE[si].videos[vi];
-  curKey = vkey(si,vi);
-  document.getElementById('pTitle').textContent = v.title;
-  destroyPlayer();
-  const vid = document.getElementById('pVideo');
-  if(v.id){ vid.innerHTML = '<div id="ytplayer"></div>'; buildPlayer(v.id); }
-  else { vid.innerHTML = '<div class="soon">Video coming soon</div>'; }
-  const foot = document.getElementById('pFoot');
-  if(v.em){
-    foot.style.display='flex';
-    foot.innerHTML = `<p>This is the tool I use for exactly this.</p><a href="${EDGEMATRIX_URL}" target="_blank" class="btn btn-em">Check out EdgeMatrix →</a>`;
-  } else { foot.style.display='none'; foot.innerHTML=''; }
-  updateWatched();
-  document.getElementById('playerOverlay').classList.add('show');
-}
-function buildPlayer(id){
-  if(!ytReady || !window.YT || !YT.Player){ pendingId=id; return; }
-  ytPlayer = new YT.Player('ytplayer', {
-    videoId:id,
-    playerVars:{rel:0, modestbranding:1, playsinline:1},
-    events:{ 'onStateChange':(e)=>{ if(e.data===YT.PlayerState.PLAYING) startPoll(); else stopPoll(); } }
-  });
-}
-function startPoll(){
-  stopPoll();
-  ytPoll = setInterval(()=>{
-    if(!ytPlayer || !ytPlayer.getDuration) return;
-    const dur = ytPlayer.getDuration()||0, cur = ytPlayer.getCurrentTime()||0;
-    if(dur>0){
-      const pct = Math.min(1, cur/dur);
-      if(pct > (PROGRESS[curKey]||0)){ PROGRESS[curKey]=pct; saveProgress(); }
-      updateWatched(); renderProgress();
-    }
-  }, 1000);
-}
-function stopPoll(){ if(ytPoll){ clearInterval(ytPoll); ytPoll=null; } }
-function destroyPlayer(){ stopPoll(); if(ytPlayer){ try{ ytPlayer.destroy(); }catch(e){} ytPlayer=null; } }
-function updateWatched(){
-  const pct = PROGRESS[curKey]||0;
-  document.getElementById('pWatchFill').style.width = Math.round(pct*100)+'%';
-  document.getElementById('pWatchTxt').textContent = pct>=0.9 ? 'Completed ✓' : (pct>0 ? ('Watched '+Math.round(pct*100)+'%') : 'Not started');
-}
-function closePlayer(){ destroyPlayer(); document.getElementById('pVideo').innerHTML=''; document.getElementById('playerOverlay').classList.remove('show'); }
-document.getElementById('playerOverlay').addEventListener('click', e=>{ if(e.target.id==='playerOverlay') closePlayer(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePlayer(); });
-
-/* ---------- Email gate ---------- */
-function unlock(e){
-  e.preventDefault();
-  const name = document.getElementById('g_name').value.trim();
-  const email = document.getElementById('g_email').value.trim();
-  /* TODO (wire later): send {name, email} to Brevo here. */
-  localStorage.setItem('nf_course', JSON.stringify({name, email}));
-  showCourse(name);
-  return false;
-}
-function showCourse(name){
-  document.getElementById('welcomeName').textContent = name || 'trader';
-  document.getElementById('gate').style.display = 'none';
-  document.getElementById('course').classList.add('unlocked');
-  document.getElementById('ringWrap').classList.add('show');
-  window.scrollTo({top:0, behavior:'instant'});
-}
-
-/* ---------- 1-on-1 application ---------- */
-function applyOneOnOne(e){
-  e.preventDefault();
-  const data = {
-    name: document.getElementById('a_name').value.trim(),
-    email: document.getElementById('a_email').value.trim(),
-    level: document.getElementById('a_level').value,
-    goal: document.getElementById('a_goal').value.trim()
-  };
-  /* TODO (wire later): send `data` to Brevo / your inbox / a sheet. */
-  document.getElementById('applyCard').innerHTML = `<div class="done">✓ Application received. If it's a fit, I'll reach out to the email you gave.</div>`;
-  return false;
-}
-
-/* ---------- Init ---------- */
-function esc(s){ return (s==null?'':String(s)).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
-renderCourse();
-/* Returning-visitor access:
-   1) A welcome-email link like  yoursite.com/?access=1&n=Jake  opens the course
-      instantly on ANY device (Brevo can insert the first name into &n=).
-   2) Otherwise, if they unlocked before on this device, skip the gate. */
-const _saved = localStorage.getItem('nf_course');
-const _params = new URLSearchParams(location.search);
-if(_params.get('access')){
-  let nm = _params.get('n');
-  if(!nm && _saved){ try{ nm = JSON.parse(_saved).name; }catch(e){} }
-  nm = nm || 'trader';
-  localStorage.setItem('nf_course', JSON.stringify({name:nm}));
-  showCourse(nm);
-} else if(_saved){
-  try{ showCourse(JSON.parse(_saved).name); }catch(e){}
-}
+// returning visitor who already joined -> show the thank-you page
+try{
+  if(localStorage.getItem('nf_waitlist')){ showThanks(); }
+}catch(e){}
 </script>
 </body>
 </html>
