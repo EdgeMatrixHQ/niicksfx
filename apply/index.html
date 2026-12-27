@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for VIP | NiicksFX</title>
+<meta name="description" content="Apply for free access to the NiicksFX VIP room on Discord.">
+<meta property="og:title" content="Apply for NiicksFX VIP">
+<meta property="og:description" content="Free VIP access for traders who want to build a real process.">
+<meta property="og:image" content="/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0B08;--panel:#141209;--line:#2A2417;--text:#F3EEE2;--dim:#A79E86;--faint:#6E664F;--accent:#E0B24C;--accent-b:#F0C96A;--accent-ink:#191203;--err:#ff8a75}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,.brand,button.go,.q,label{font-family:Poppins,sans-serif}
+.bgwrap{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.bgwrap video{width:100%;height:100%;object-fit:cover;opacity:.35}
+.bgwrap::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,rgba(224,178,76,.12),transparent 60%),linear-gradient(180deg,rgba(12,11,8,.55),rgba(12,11,8,.92) 70%)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px max(16px,3vw);border-bottom:1px solid rgba(42,36,23,.7);background:rgba(12,11,8,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--text);text-decoration:none}
+.brand b{color:var(--accent)}
+.navlinks{display:flex;gap:22px}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.navlinks a:hover{color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:clamp(36px,7vw,80px) max(16px,4vw) 64px}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
+.hero{text-align:center}
+h1{font-size:clamp(40px,8vw,70px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:700}
+h1 span{color:var(--accent)}
+.lead{color:var(--dim);font-size:17px;max-width:56ch;margin:0 auto 26px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 34px;padding:0;list-style:none}
+.steps li{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(20,18,9,.7);font-size:14px;color:var(--dim)}
+.steps li b{color:var(--accent);margin-right:4px}
+.glass{background:linear-gradient(180deg,rgba(28,25,14,.82),rgba(20,18,9,.78));border:1px solid var(--line);border-radius:18px;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(240,201,106,.08),0 24px 60px rgba(0,0,0,.45);padding:clamp(20px,4vw,30px);margin-bottom:16px}
+.glass h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+.glass .hint{color:var(--dim);font-size:14px;margin:0 0 18px}
+form{display:block}
+.f{margin-bottom:18px}
+label,.q{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.opt{font-family:"DM Sans",sans-serif;font-weight:400;color:var(--dim)}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:50px}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+textarea{min-height:100px;resize:vertical}
+select option{background:var(--panel);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,178,76,.18)}
+.chip input:focus-visible+span,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;margin:0}
+html{scroll-padding-top:80px}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);cursor:pointer;transition:background .15s,border-color .15s,color .15s;color:var(--text);font-family:"DM Sans",sans-serif;font-weight:500}
+.chip span:hover{border-color:#4a3f26}
+.chip input:checked+span{background:rgba(224,178,76,.14);border-color:var(--accent);color:var(--accent-b)}
+.stack-opts{display:grid;gap:8px}
+.stack-opts .chip span{width:100%}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 16px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-family:"DM Sans",sans-serif;font-weight:400;color:var(--dim)}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.trap{position:absolute;left:-9999px}
+button.go{width:100%;min-height:56px;border:0;border-radius:10px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent-b));box-shadow:0 12px 30px rgba(224,178,76,.22);transition:transform .15s,box-shadow .15s}
+button.go:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(224,178,76,.3)}
+button.go[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--err);font-weight:600;min-height:1.5em;margin:10px 0 0}
+#ready_wrap[hidden]{display:none}
+.done{text-align:center;padding:clamp(28px,6vw,48px)}
+.done h2{font-size:clamp(28px,5vw,38px);margin:0 0 10px}
+.done p{color:var(--dim);margin:0 auto 14px;max-width:46ch}
+.done code{font:700 18px/1 Poppins,sans-serif;color:var(--accent);background:rgba(224,178,76,.1);border:1px solid rgba(224,178,76,.35);padding:10px 16px;border-radius:10px;display:inline-block;letter-spacing:.04em}
+footer{color:var(--faint);font-size:13px;margin-top:32px;line-height:1.6;border-top:1px solid var(--line);padding-top:20px}
+footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="bgwrap" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="/bg.mp4"></video></div>
+<nav><a class="brand" href="/">NIICKS<b>FX</b></a><div class="navlinks"><a href="/">Home</a><a href="#app">Apply</a></div></nav>
+<main>
+<div class="hero">
+<span class="badge">VIP access &middot; Free by application</span>
+<h1>Apply for VIP. <span>Free.</span></h1>
+<p class="lead">For traders who want to build a real process: every closed trade with the reasoning and a Sunday plan for the week. Answer honestly. It takes about 3 minutes.</p>
+<ol class="steps"><li><b>1</b>Apply here</li><li><b>2</b>Get the VIP role in Discord</li></ol>
+</div>
+<form id="app" novalidate>
+<section class="glass">
+  <h2>About you</h2>
+  <p class="hint">So Nicks can find you in Discord and give you the role.</p>
+  <div class="row2">
+    <div class="f"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+    <div class="f"><label for="discord">Discord username</label><input type="text" id="discord" name="discord" required placeholder="e.g. trader.mike"></div>
+    <div class="f"><label for="email">Email <span class="opt">(optional)</span></label><input type="email" id="email" name="email" autocomplete="email"></div>
+    <div class="f"><label for="instagram">Instagram <span class="opt">(optional)</span></label><input type="text" id="instagram" name="instagram" placeholder="@handle"></div>
+  </div>
+  <input class="trap" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+</section>
+
+<section class="glass">
+  <h2>Your trading</h2>
+  <p class="hint">There are no wrong answers here. Beginners are welcome.</p>
+  <div class="f"><span class="q" id="l_exp">How long have you been trading?</span><div class="chips" role="radiogroup" aria-labelledby="l_exp" data-name="experience"></div></div>
+  <div class="f"><span class="q" id="l_mk">What do you trade? <span class="opt">(pick any)</span></span><div class="chips" aria-labelledby="l_mk" data-name="markets" data-multi="1"></div></div>
+  <div class="f"><span class="q" id="l_hr">Hours a week you can put into trading</span><div class="chips" role="radiogroup" aria-labelledby="l_hr" data-name="hours_week"></div></div>
+  <div class="f"><label for="biggest_problem">What is the one thing holding your trading back right now?</label><textarea id="biggest_problem" name="biggest_problem" required></textarea></div>
+  <div class="f"><label for="six_month_goal">Where do you want your trading to be in 6 months?</label><textarea id="six_month_goal" name="six_month_goal" required></textarea></div>
+</section>
+
+<section class="glass">
+  <h2>Mentorship</h2>
+  <p class="hint">Nicks takes a small number of 1-to-1 mentorship clients. VIP is free either way, and this answer does not change whether you get in.</p>
+  <div class="f"><span class="q" id="l_m">Would you want 1-to-1 mentorship?</span><div class="chips stack-opts" role="radiogroup" aria-labelledby="l_m" data-name="mentorship_interest"></div></div>
+  <div class="f" id="ready_wrap" hidden><label for="ready_month">Roughly which month would suit you?</label><select id="ready_month" name="ready_month"></select></div>
+  <div class="f"><label class="consent"><input type="checkbox" id="contact_ok" name="contact_ok"><span>It is OK for Nicks or his team to message me on Discord or email about VIP and mentorship. I can ask to stop at any time.</span></label></div>
+</section>
+
+<button class="go" type="submit" id="send">Send application</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+
+<section class="glass done" id="done" hidden>
+  <h2>You're in the queue</h2>
+  <p>Nicks reviews applications every day. Your VIP role usually lands in Discord within 24 hours.</p>
+  <p>Your application ID:</p>
+  <code id="appid"></code>
+  <p style="margin-top:14px">If you open a ticket in Discord, include this ID.</p>
+</section>
+
+<footer>
+  <p>&copy; 2026 NiicksFX</p>
+  <p>Your answers are stored in a private spreadsheet that only Nicks and his team can see. They are used to give you VIP access and, if you agreed above, to contact you. Ask in Discord to have them deleted.</p>
+  <p>Trading forex, futures and CFDs carries a high risk of loss. Everything in NiicksFX is education, not financial advice, and nothing here promises results.</p>
+</footer>
+</main>
+
+<script>
+{
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwkP2oPkd_h81E-D5_fbjO41mhCwYzenwP6PsLsjFfbVa-E28YVctuhmCv0sTibWmOtKQ/exec';
+
+const choices = {
+  experience: ['Under 6 months', '6 to 12 months', '1 to 2 years', '2+ years'],
+  markets: ['Forex', 'Futures', 'Indices', 'Gold', 'Crypto', 'Other'],
+  hours_week: ['Under 5', '5 to 10', '10 to 20', '20+'],
+  mentorship_interest: ['Yes, now', 'Yes, in 3 to 6 months', 'Maybe later', 'No, just VIP']
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.querySelectorAll('.chips[data-name]').forEach(box => {
+  const n = box.dataset.name, multi = box.dataset.multi;
+  box.innerHTML = choices[n].map((c, i) =>
+    `<label class="chip"><input type="${multi ? 'checkbox' : 'radio'}" name="${n}" id="${n}_${i}" value="${esc(c)}"><span>${esc(c)}</span></label>`).join('');
+});
+
+// Month picker for "3 to 6 months".
+const rm = document.getElementById('ready_month');
+const now = new Date();
+for (let k = 2; k <= 7; k++) {
+  const d = new Date(now.getFullYear(), now.getMonth() + k, 1);
+  const v = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  rm.insertAdjacentHTML('beforeend', `<option value="${v}">${d.toLocaleString('en-US', {month: 'long', year: 'numeric'})}</option>`);
+}
+rm.selectedIndex = 2;
+const wrap = document.getElementById('ready_wrap');
+document.querySelector('[data-name=mentorship_interest]').addEventListener('change', e => {
+  wrap.hidden = e.target.value !== 'Yes, in 3 to 6 months';
+});
+
+const form = document.getElementById('app'), err = document.getElementById('err'), btn = document.getElementById('send');
+const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || '';
+const txt = id => document.getElementById(id).value.trim();
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  err.textContent = '';
+  const missing = [];
+  if (!txt('name')) missing.push('your name');
+  if (!txt('discord')) missing.push('your Discord username');
+  if (!val('experience')) missing.push('how long you have traded');
+  if (!txt('biggest_problem') || !txt('six_month_goal')) missing.push('the two written questions');
+  if (!val('mentorship_interest')) missing.push('the mentorship question');
+  if (missing.length) { err.textContent = 'Please add ' + missing.join(', ') + '.'; return; }
+  if (APPS_SCRIPT_URL.startsWith('PASTE')) { err.textContent = 'This form is not connected yet.'; return; }
+
+  const interest = val('mentorship_interest');
+  const id = 'APP-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'[b % 34]).join('');
+  const ready = interest === 'Yes, in 3 to 6 months' ? rm.value
+    : interest === 'Maybe later' ? (() => { const d = new Date(now.getFullYear(), now.getMonth() + 6, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; })()
+    : '';
+  const data = {
+    id, name: txt('name'), discord: txt('discord'), email: txt('email'), instagram: txt('instagram'),
+    experience: val('experience'),
+    markets: [...form.querySelectorAll('[name=markets]:checked')].map(x => x.value).join(', '),
+    hours_week: val('hours_week'),
+    biggest_problem: txt('biggest_problem'), six_month_goal: txt('six_month_goal'),
+    mentorship_interest: interest, ready_month: ready,
+    contact_ok: document.getElementById('contact_ok').checked ? 'Yes' : 'No',
+    source: new URLSearchParams(location.search).get('utm_source') || document.referrer.split('/')[2] || 'direct',
+    website: txt('website')
+  };
+  btn.disabled = true; btn.textContent = 'Sending...';
+  try {
+    await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+    location.href = 'next.html?id=' + encodeURIComponent(id);
+  } catch (x) {
+    err.textContent = 'That did not send. Check your connection and try again.';
+    btn.disabled = false; btn.textContent = 'Send application';
+  }
+});
+}
+</script>
+</body>
+</html>
