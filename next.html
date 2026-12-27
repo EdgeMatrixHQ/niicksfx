@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application received | NiicksFX</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0B08;--panel:#141209;--line:#2A2417;--text:#F3EEE2;--dim:#A79E86;--faint:#6E664F;--accent:#E0B24C;--accent-b:#F0C96A;--accent-ink:#191203;--err:#ff8a75}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,.brand,button.go,.q,label{font-family:Poppins,sans-serif}
+.bgwrap{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.bgwrap video{width:100%;height:100%;object-fit:cover;opacity:.35}
+.bgwrap::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,rgba(224,178,76,.12),transparent 60%),linear-gradient(180deg,rgba(12,11,8,.55),rgba(12,11,8,.92) 70%)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px max(16px,3vw);border-bottom:1px solid rgba(42,36,23,.7);background:rgba(12,11,8,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--text);text-decoration:none}
+.brand b{color:var(--accent)}
+.navlinks{display:flex;gap:22px}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.navlinks a:hover{color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:clamp(36px,7vw,80px) max(16px,4vw) 64px}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
+.hero{text-align:center}
+h1{font-size:clamp(40px,8vw,70px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:700}
+h1 span{color:var(--accent)}
+.lead{color:var(--dim);font-size:17px;max-width:56ch;margin:0 auto 26px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 34px;padding:0;list-style:none}
+.steps li{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(20,18,9,.7);font-size:14px;color:var(--dim)}
+.steps li b{color:var(--accent);margin-right:4px}
+.glass{background:linear-gradient(180deg,rgba(28,25,14,.82),rgba(20,18,9,.78));border:1px solid var(--line);border-radius:18px;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(240,201,106,.08),0 24px 60px rgba(0,0,0,.45);padding:clamp(20px,4vw,30px);margin-bottom:16px}
+.glass h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+.glass .hint{color:var(--dim);font-size:14px;margin:0 0 18px}
+form{display:block}
+.f{margin-bottom:18px}
+label,.q{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.opt{font-family:"DM Sans",sans-serif;font-weight:400;color:var(--dim)}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:50px}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+textarea{min-height:100px;resize:vertical}
+select option{background:var(--panel);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,178,76,.18)}
+.chip input:focus-visible+span,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;margin:0}
+html{scroll-padding-top:80px}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);cursor:pointer;transition:background .15s,border-color .15s,color .15s;color:var(--text);font-family:"DM Sans",sans-serif;font-weight:500}
+.chip span:hover{border-color:#4a3f26}
+.chip input:checked+span{background:rgba(224,178,76,.14);border-color:var(--accent);color:var(--accent-b)}
+.stack-opts{display:grid;gap:8px}
+.stack-opts .chip span{width:100%}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 16px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-family:"DM Sans",sans-serif;font-weight:400;color:var(--dim)}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.trap{position:absolute;left:-9999px}
+button.go{width:100%;min-height:56px;border:0;border-radius:10px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent-b));box-shadow:0 12px 30px rgba(224,178,76,.22);transition:transform .15s,box-shadow .15s}
+button.go:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(224,178,76,.3)}
+button.go[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--err);font-weight:600;min-height:1.5em;margin:10px 0 0}
+#ready_wrap[hidden]{display:none}
+.done{text-align:center;padding:clamp(28px,6vw,48px)}
+.done h2{font-size:clamp(28px,5vw,38px);margin:0 0 10px}
+.done p{color:var(--dim);margin:0 auto 14px;max-width:46ch}
+.done code{font:700 18px/1 Poppins,sans-serif;color:var(--accent);background:rgba(224,178,76,.1);border:1px solid rgba(224,178,76,.35);padding:10px 16px;border-radius:10px;display:inline-block;letter-spacing:.04em}
+footer{color:var(--faint);font-size:13px;margin-top:32px;line-height:1.6;border-top:1px solid var(--line);padding-top:20px}
+footer p{margin:0 0 8px}
+
+.hero{text-align:center}
+.idbox{display:inline-block;margin:6px 0 4px;font:700 18px/1 Poppins,sans-serif;color:var(--accent);background:rgba(224,178,76,.1);border:1px solid rgba(224,178,76,.35);padding:12px 18px;border-radius:10px;letter-spacing:.04em}
+.next{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:n}
+.next li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}
+.next li::before{counter-increment:n;content:counter(n);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px Poppins,sans-serif;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent-b))}
+.next b{display:block;font-family:Poppins,sans-serif;font-weight:600}
+.next span{color:var(--dim);font-size:15px}
+.sectitle{text-align:center;margin:44px 0 6px;font-size:clamp(26px,4.5vw,38px);line-height:1.15;letter-spacing:-.02em}
+.sectitle span{color:var(--accent)}
+.secsub{text-align:center;color:var(--dim);max-width:54ch;margin:0 auto 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;margin:0}
+.kind{align-self:flex-start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(224,178,76,.5);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.card h3{font:700 24px/1.15 Poppins,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.card p{color:var(--dim);margin:0 0 12px;font-size:15px}
+.card ul{margin:0 0 16px;padding-left:18px;color:var(--text);font-size:15px}
+.card li{margin-bottom:4px}
+.card .note{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:auto;margin-bottom:16px}
+a.go{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px;border-radius:10px;font:700 15px Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent-b));box-shadow:0 12px 30px rgba(224,178,76,.2)}
+a.go:hover{filter:brightness(1.05)}
+a.go[aria-disabled=true]{background:var(--line);color:var(--dim);box-shadow:none;pointer-events:none}
+a.ghost{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;margin-top:16px}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed rgba(224,178,76,.6);background:rgba(224,178,76,.08);border-radius:10px;padding:10px 12px;margin:0 0 16px}
+.code span{color:var(--dim);font-size:14px}
+.code b{font:700 18px Poppins,sans-serif;color:var(--accent);letter-spacing:.08em}
+.copy{margin-left:auto;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.disclose{border-color:rgba(224,178,76,.35)}
+.disclose h2{font-size:17px}
+.disclose p{color:var(--dim);font-size:14px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="bgwrap" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="/bg.mp4"></video></div>
+<nav><a class="brand" href="/">NIICKS<b>FX</b></a><div class="navlinks"><a href="/">Home</a><a href="#tools">Broker and prop</a></div></nav>
+<main>
+<div class="hero">
+  <span class="badge">Application received</span>
+  <h1>You're in the queue. <span>Nice.</span></h1>
+  <p class="lead">Nicks reviews applications every day. Here is what happens next.</p>
+  <p class="muted" id="idline" style="color:var(--dim);margin:0 0 6px">Your application ID</p>
+  <div class="idbox" id="appid">APP-PENDING</div>
+</div>
+
+<section class="glass" style="margin-top:28px">
+  <ol class="next">
+    <li><div><b>Join the Discord if you have not yet</b><span>Your VIP role goes on your Discord account, so you need to be in the server. <a id="discord" href="#" style="color:var(--accent)">Join the NiicksFX Discord</a>.</span></div></li>
+    <li><div><b>Watch for your VIP role</b><span>It usually lands within 24 hours. If it has not after a day, open a ticket and include your application ID.</span></div></li>
+    <li><div><b>Start in #weekly-outlook</b><span>Read this week's outlook and the closed trades while you wait.</span></div></li>
+  </ol>
+</section>
+
+<h2 class="sectitle" id="tools">The broker and prop firm <span>I use.</span></h2>
+<p class="secsub">Not required for VIP, and VIP is free either way. If you want to trade on the same setup I do, these are the ones I use. Read the notes on each before you sign up.</p>
+<div class="cards" id="cards"></div>
+
+<section class="glass disclose" style="margin-top:16px">
+  <h2>Affiliate disclosure</h2>
+  <p>I earn a commission or fee if you open an account or buy an evaluation through these links. You pay nothing extra, and you do not need either one to join VIP or the free Discord.</p>
+  <p>Nothing on this page is financial advice or a recommendation to trade. Do your own research on any broker or prop firm before you deposit money.</p>
+</section>
+
+<a class="ghost" href="/">Back to niicksfx.net</a>
+
+<footer>
+  <p>&copy; 2026 NiicksFX</p>
+  <p>Trading forex, futures and CFDs carries a high risk of loss and is not suitable for everyone. Most retail traders lose money. Prop firm evaluations cost a fee and most people do not pass. Everything in NiicksFX is education, not financial advice, and nothing here promises results.</p>
+</footer>
+</main>
+
+<script>
+{
+// ---- Links shown on this page. Edit here if a link changes. ----
+const DISCORD_INVITE = 'https://discord.gg/asS9UnFJmG';
+const PARTNERS = [
+  {
+    kind: 'Broker', name: 'FHX Markets', url: 'https://my.fhxmarkets.com/auth?referral_code=dbecaad0-2752-49ba-acaf-ea66ea395dad', cta: 'Open an FHX account',
+    about: 'The broker I use for forex and CFDs.',
+    points: ['Trades on MT5 and TradeLocker', 'You can start with a demo account first', 'Practice with the demo before risking real money'],
+    note: 'FHX Markets is an offshore broker registered in Saint Lucia. It does not accept clients from every country, and offshore brokers give you less protection than a broker licensed where you live. Check it is available and right for you first.'
+  },
+  {
+    kind: 'Prop firm', name: 'Legacy Funded Futures', url: 'https://legacyfundedfutures.com?ref=14', cta: 'See Legacy evaluations', code: 'nick', codeNote: '20% off with code',
+    about: 'The futures prop firm I use for funded accounts.',
+    points: ['Pass an evaluation to trade a funded futures account', 'Several account sizes to choose from', 'Read the rules on drawdown and payouts before buying'],
+    note: 'An evaluation costs a fee and most people do not pass. Only buy one if you already have a tested plan and can afford to lose the fee. If you just failed an evaluation, take a break and review your journal before buying another.'
+  }
+];
+// ---------------------------------------------------------------------------------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ready = u => /^https:\/\//.test(u);
+document.getElementById('cards').innerHTML = PARTNERS.map(p => `
+  <article class="glass card">
+    <span class="kind">${esc(p.kind)}</span>
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.about)}</p>
+    <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${p.code ? `<div class="code"><span>${esc(p.codeNote)}</span><b>${esc(p.code)}</b><button type="button" class="copy" data-code="${esc(p.code)}">Copy</button></div>` : ''}
+    <p class="note">${esc(p.note)}</p>
+    <a class="go" href="${ready(p.url) ? esc(p.url) : '#'}" ${ready(p.url) ? 'target="_blank" rel="sponsored noopener"' : 'aria-disabled="true"'}>${ready(p.url) ? esc(p.cta) : 'Link coming soon'}</a>
+  </article>`).join('');
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.code); b.textContent = 'Copied'; }
+  catch (x) { b.textContent = 'Code: ' + b.dataset.code; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+});
+const d = document.getElementById('discord');
+if (ready(DISCORD_INVITE)) { d.href = DISCORD_INVITE; d.target = '_blank'; d.rel = 'noopener'; } else d.removeAttribute('href');
+const id = new URLSearchParams(location.search).get('id') || '';
+if (/^APP-[A-Z0-9]{8}$/.test(id)) document.getElementById('appid').textContent = id;
+else { document.getElementById('appid').hidden = true; document.getElementById('idline').hidden = true; }
+}
+</script>
+</body>
+</html>
