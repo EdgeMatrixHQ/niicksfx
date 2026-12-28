@@ -115,7 +115,7 @@ a.ghost{display:flex;align-items:center;justify-content:center;min-height:50px;b
 <div class="hero">
   <span class="badge">Application received</span>
   <h1>You're in the queue. <span>Nice.</span></h1>
-  <p class="lead">Nicks reviews applications every day. Here is what happens next.</p>
+  <p class="lead" id="leadtxt">Nicks reviews applications every day. Here is what happens next.</p>
   <p class="muted" id="idline" style="color:var(--dim);margin:0 0 6px">Your application ID</p>
   <div class="idbox" id="appid">APP-PENDING</div>
 </div>
@@ -123,7 +123,7 @@ a.ghost{display:flex;align-items:center;justify-content:center;min-height:50px;b
 <section class="glass" style="margin-top:28px">
   <ol class="next">
     <li><div><b>Join the Discord if you have not yet</b><span>Your VIP role goes on your Discord account, so you need to be in the server. <a id="discord" href="#" style="color:var(--accent)">Join the NiicksFX Discord</a>.</span></div></li>
-    <li><div><b>Watch for your VIP role</b><span>It usually lands within 24 hours. If it has not after a day, open a ticket and include your application ID.</span></div></li>
+    <li><div><b>Watch for your VIP role</b><span id="roletxt">It usually lands within 24 hours. If it has not after a day, post your application ID in #vip-role-help.</span></div></li>
     <li><div><b>Start in #weekly-outlook</b><span>Read this week's outlook and the closed trades while you wait.</span></div></li>
   </ol>
 </section>
@@ -183,6 +183,11 @@ document.addEventListener('click', async e => {
   catch (x) { b.textContent = 'Code: ' + b.dataset.code; }
   setTimeout(() => { b.textContent = 'Copy'; }, 2000);
 });
+// Before VIP opens, say so instead of promising a role within 24 hours.
+if (Date.now() < new Date('2027-01-01T00:00:00-08:00').getTime()) {
+  document.getElementById('leadtxt').textContent = 'VIP opens January 1. Your application is saved and you are on the list. Here is what happens next.';
+  document.getElementById('roletxt').textContent = 'Roles go out on January 1. If you do not have it by January 2, post your application ID in #vip-role-help.';
+}
 const d = document.getElementById('discord');
 if (ready(DISCORD_INVITE)) { d.href = DISCORD_INVITE; d.target = '_blank'; d.rel = 'noopener'; } else d.removeAttribute('href');
 const id = new URLSearchParams(location.search).get('id') || '';
